@@ -15,5 +15,30 @@ for (int i = 0; i < n; i++) {
 }
 ```
 > Duyệt ngược là để đảm bảo mỗi phần tử chỉ được dùng 1 lần
-## Bài 2: Đổi tiền
-> [Source gốc](https://oj.vnoi.info/problem/dtdoi)
+## Bài 5: Đổi tiền
+> [Source gốc](https://oj.vnoi.info/problem/nktick)
+### Tóm tắt đề bài
+- Có `n` người xếp hàng
+- Mỗi người cần **1 vé**, quầy bán vé có thể** bán tối đa 2 vé cho 1 người**
+- Thời gian `t[i]` = thời gian để người `i` mua một vé cho chính họ
+- Người `i + 1` rời khỏi hàng và nhờ người `i` mua hộ vé thì thời gian người thứ `i` mua được vé cho cả hai người là `r[i]` \
+-> **Yêu cầu**: chọn ai tự mua, ai nhờ người trước mua hộ, sao cho **tổng thời gian nhỏ nhất**
+### Giải thuật
+Gọi `dp[i]` = thời gian nhỏ nhất để phục vụ xong `i` người đầu tiên
+> `dp[n]` sẽ là kết quả bài toán
+#### Công thức quy hoạch động:
+- TH1: Người `i` tự mua -> mất `t[i]`
+```cpp
+dp[i] = dp[i - 1] + t[i]
+```
+- TH2: Người `i` nhờ người `i-1` mua hộ -> mất `r[i-1]`(cho cả `i-1` và `i`)
+```cpp
+dp[i] = dp[i-2]+r[i-1]
+```
+Công thức:
+```cpp
+dp[i] = min(dp[i-1]+t[1], dp[i-1]+r[i-1])
+```
+#### Cơ sở quy hoạch động
+`dp[0] = 0` (chưa ai mua). \
+`dp[1] = t[1]` (chỉ có người đầu tiên tự mua).

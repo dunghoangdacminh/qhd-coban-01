@@ -42,3 +42,31 @@ dp[i] = min(dp[i-1]+t[1], dp[i-1]+r[i-1])
 #### Cơ sở quy hoạch động
 `dp[0] = 0` (chưa ai mua). \
 `dp[1] = t[1]` (chỉ có người đầu tiên tự mua).
+## Bài 6: Nối mạng
+> [Source gốc](https://oj.vnoi.info/problem/nkcable)
+### Đề bài
+- Có N cái máy tính xếp thẳng hàng.
+- Biết khoảng cách từ máy i đến máy i+1 (được lưu trong mảng d).
+- Ta cần nối dây sao cho:
+  - Mỗi máy được nối với ít nhất một máy khác.
+  - Tổng độ dài dây dùng là nhỏ nhất.
+### Giải thuật
+Gọi `dp[i]` là tổng dây tối thiểu khi nối tất cả `i` máy
+> Kết quả bài toán là `dp[n]`
+#### Công thức quy hoạch động
+- TH1: Nối máy i với máy i-1
+  - Khi đó chi phí thêm là `d[i]`.
+  - Tổng chi phí: `dp[i-1] + d[i]`.
+
+- TH2: Nối máy i với máy i-2
+  - Khi đó phải nối từ máy (i-2) nhảy qua (i-1) tới i.
+  - Chi phí thêm: `d[i-1]`.
+  - Tổng chi phí: `dp[i-2] + d[i-1]`
+
+-> Tông quát:
+```cpp
+dp[i] = min(dp[i-1] + d[i], dp[i-2] + d[i-1])
+```
+#### Cơ sở của quy hoạch động
+- `dp[0] = 0` (chưa có máy nào thì không tốn dây).
+- `dp[1] = d[1]` (nối máy 1 với máy 2).

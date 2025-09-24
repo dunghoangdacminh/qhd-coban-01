@@ -1,3 +1,6 @@
 .cph/
 .vscode/
 .build/
+*.exe
+*.o
+*.out
